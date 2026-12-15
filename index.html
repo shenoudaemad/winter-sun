@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>winter-sun · شمس الشتاء</title>
+<style>
+:root{
+  --bg:#0b0f16; --panel:#131a24; --panel2:#1a2330; --line:#25313f;
+  --ink:#e9eef6; --dim:#8fa1b6; --acc:#f6c453; --acc2:#5fb0f0; --bad:#e2705f; --good:#63c08a;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
+  font-family:"Segoe UI","Noto Naskh Arabic",system-ui,-apple-system,sans-serif;line-height:1.65}
+.wrap{max-width:1120px;margin:0 auto;padding:26px 18px 60px}
+header{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:18px}
+h1{font-size:26px;margin:0 0 6px;letter-spacing:.2px}
+h1 span{color:var(--acc)}
+.lede{margin:0;color:var(--dim);font-size:15px;max-width:760px}
+#lang{background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:8px;
+  padding:7px 13px;font:inherit;font-size:13px;cursor:pointer;white-space:nowrap}
+#lang:hover{border-color:var(--acc)}
+.grid{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;margin-bottom:16px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.verdict{grid-column:1 / -1;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.stat{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.stat .k{color:var(--dim);font-size:13px;margin-bottom:4px}
+.stat .v{font-size:38px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+.stat .v small{font-size:15px;font-weight:500;color:var(--dim);margin-inline-start:6px}
+.stat.win .v{color:var(--bad)}
+.stat.sum .v{color:var(--good)}
+.say{margin:14px 0 0;font-size:15px}
+.say b{color:var(--acc);font-weight:600}
+h2{font-size:15px;margin:0 0 10px;color:var(--ink);font-weight:600}
+.cap{color:var(--dim);font-size:12.5px;margin-top:8px}
+canvas{width:100%;display:block;border-radius:10px}
+.presets{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px}
+.presets button{border:1px solid var(--line);background:var(--panel2);color:var(--dim);border-radius:8px;
+  padding:6px 11px;font:inherit;font-size:12.5px;cursor:pointer}
+.presets button:hover{color:var(--ink);border-color:var(--acc)}
+.presets button.on{color:#0b0f16;background:var(--acc);border-color:var(--acc);font-weight:600}
+.cities{display:flex;gap:7px;margin-bottom:14px}
+.cities button{flex:1;border:1px solid var(--line);background:var(--panel2);color:var(--dim);border-radius:8px;
+  padding:7px 10px;font:inherit;font-size:13px;cursor:pointer}
+.cities button.on{color:#0b0f16;background:var(--acc2);border-color:var(--acc2);font-weight:600}
+.ctl{margin-bottom:13px}
+.ctl label{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;color:var(--dim);margin-bottom:4px}
+.ctl label b{color:var(--ink);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--acc)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{text-align:start;padding:7px 6px;border-bottom:1px solid var(--line)}
+th{color:var(--dim);font-size:12px;font-weight:600}
+td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
+.limits ul{margin:0;padding-inline-start:18px;color:var(--dim);font-size:13px}
+.limits li{margin-bottom:5px}
+footer{margin-top:22px;color:var(--dim);font-size:12.5px;text-align:center}
+footer a{color:var(--acc2)}
+@media (max-width:820px){
+  .grid{grid-template-columns:1fr}
+  .verdict{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>winter-sun <span>·</span> <span id="t-title">شمس الشتاء</span></h1>
+      <p class="lede" id="t-lede">شقة في وسط البلد، والشمس اللي إنت محتاجها في الشتاء هي نفسها اللي الجدار اللي قصادك بيمنعها — وفي الصيف بيسيبها تدخل. الأداة بتحسب كام ساعة شمس فعلًا بتوصل للشباك في كل شهر.</p>
+    </div>
+    <button id="lang">English</button>
+  </header>
+
+  <div class="grid">
+    <div class="verdict">
+      <div class="stat win">
+        <div class="k" id="t-winter">شمس الشتاء اللي بتوصل للشباك</div>
+        <div class="v"><span id="v-winter">–</span><small id="t-ofwinter">من اللي كان ممكن</small></div>
+      </div>
+      <div class="stat sum">
+        <div class="k" id="t-summer">شمس الصيف اللي بتوصل للشباك</div>
+        <div class="v"><span id="v-summer">–</span><small id="t-ofsummer">من اللي كان ممكن</small></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2 id="t-section">القطاع: الشباك والجدار اللي قصاده</h2>
+      <canvas id="section" height="300"></canvas>
+      <div class="cap" id="t-sectioncap">الخطوط الصفراء هي مسار الشمس وقت الضهر. اللي بيتقطع على الجدار ما بيوصلش للشباك.</div>
+    </div>
+
+    <div class="panel">
+      <h2 id="t-chart">ساعات الشمس في كل شهر</h2>
+      <canvas id="chart" height="300"></canvas>
+      <div class="cap" id="t-chartcap">العمود الفاتح = شمس كان ممكن تاخدها لو مفيش جدار. العمود الغامق = اللي بتاخده فعلًا.</div>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="panel">
+      <h2 id="t-inputs">الشقة</h2>
+      <div class="presets" id="presets"></div>
+      <div class="cities" id="cities"></div>
+      <div id="controls"></div>
+      <p class="say" id="verdict"></p>
+    </div>
+    <div class="panel">
+      <h2 id="t-table">الأرقام</h2>
+      <table>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="panel limits">
+    <h2 id="t-limits">الحدود الصادقة</h2>
+    <ul id="limits-list"></ul>
+  </div>
+
+  <footer id="t-foot"></footer>
+</div>
+<script src="model.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
