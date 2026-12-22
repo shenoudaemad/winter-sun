@@ -10,6 +10,22 @@ Try it in 30 seconds: <https://shenoudaemad.github.io/winter-sun/?lang=en>
 
 ---
 
+## الصور · Screenshots
+
+صور من تشغيل الصفحة نفسها، والرسم البياني محسوب بـ`model.py` من أرقام المشروع.
+
+**١. الصفحة، وضع «وسط البلد» (عربي): الجدار بيسيب ١٪ من شمس الشتاء.**
+
+![winter-sun running, downtown Cairo preset, Arabic UI](assets/winter-sun-live-downtown-ar.png)
+
+**٢. نفس الصفحة، وضع «مدينة جديدة»: نفس الشباك بياخد ٦٣٪.**
+
+![winter-sun running, new-city preset, Arabic UI](assets/winter-sun-live-newcity-ar.png)
+
+**٣. الرسم البياني: ساعات الشمس المباشرة شهريًا، سماء مكشوفة مقابل الشارعين.**
+
+![winter-sun chart: monthly direct sun hours, open sky vs two streets](assets/winter-sun-chart.png)
+
 ## المشكلة · The problem
 
 في القاهرة والإسكندرية، الشقة اللي بتطل على شارع ضيق بجدار عالي قصادها بتفقد شمس الشتاء كلها تقريبًا. المشكلة إن الخسارة دي مش بتحصل في الصيف: شمس الصيف عالية، بتعدي من فوق الجدار. النتيجة إن الشقة بتاخد أقل شمس في الوقت اللي هي محتاجاها فيه، وأكتر شمس في الوقت اللي بتتعب فيه منها — وده مش إحساس، ده رقم بيتحسب من هندسة بسيطة.
